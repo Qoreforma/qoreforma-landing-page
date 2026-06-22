@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root,
+  .dark {
+    --bg-primary: 5 10 20; /* #050A14 */
+    --bg-secondary: 12 22 40; /* #0C1628 */
+    --accent-primary: 37 99 235; /* #2563EB */
+    --accent-secondary: 56 189 248; /* #38BDF8 */
+    --text-primary: 240 244 255; /* #F0F4FF */
+    --text-muted: 139 158 199; /* #8B9EC7 */
+    --border: 30 45 74; /* #1E2D4A */
+    --grid-line: 56 189 248;
+  }
+
+  .light {
+    --bg-primary: 245 248 255; /* #F5F8FF */
+    --bg-secondary: 255 255 255; /* #FFFFFF */
+    --accent-primary: 29 78 216; /* #1D4ED8 */
+    --accent-secondary: 14 165 233; /* #0EA5E9 */
+    --text-primary: 10 15 30; /* #0A0F1E */
+    --text-muted: 75 90 122; /* #4B5A7A */
+    --border: 209 219 240; /* #D1DBF0 */
+    --grid-line: 29 78 216;
+  }
+
+  * {
+    border-color: rgb(var(--border));
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg text-content font-sans antialiased;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    letter-spacing: -0.03em;
+  }
+}
+
+@layer components {
+  .gradient-text {
+    background-image: linear-gradient(
+      90deg,
+      rgb(var(--accent-primary)),
+      rgb(var(--accent-secondary))
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .glass {
+    background-color: rgb(var(--bg-secondary) / 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgb(var(--border));
+  }
+
+  .grid-bg {
+    background-image: linear-gradient(
+        rgb(var(--grid-line) / 0.05) 1px,
+        transparent 1px
+      ),
+      linear-gradient(90deg, rgb(var(--grid-line) / 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .radial-glow {
+    background: radial-gradient(
+      ellipse 60% 50% at 50% 40%,
+      rgb(var(--accent-primary) / 0.18),
+      transparent 70%
+    );
+  }
+}
+
+/* Reveal-on-scroll base state */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.reveal.is-visible {
+  animation: fade-up 0.4s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
