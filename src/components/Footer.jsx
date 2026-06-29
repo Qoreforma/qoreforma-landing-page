@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom"
+import { Github, Linkedin, Twitter, Mail } from "lucide-react"
 import { HexMark } from "./ui.jsx"
 
 const COLUMNS = [
@@ -18,12 +19,41 @@ const COLUMNS = [
       { label: "Enterprise Software", to: "/#solutions" },
       { label: "Cloud", to: "/#solutions" },
       { label: "Digital Transformation", to: "/#solutions" },
+      { label: "Systems Integration", to: "/#solutions" },
     ],
   },
   {
     title: "Products",
-    links: [{ label: "WorkSuite (Coming Soon)", to: "/#products" }],
+    links: [{ label: "WorkSuite", to: "/#products" }],
   },
+]
+
+const SOCIAL_LINKS = [
+  { 
+    icon: Mail, 
+    label: "Email", 
+    href: "mailto:hello@qoreforma.com",
+    rel: "noopener noreferrer"
+  },
+  // Uncomment and add these when social profiles are ready
+  // { 
+  //   icon: Github, 
+  //   label: "GitHub", 
+  //   href: "https://github.com/qoreforma",
+  //   rel: "noopener noreferrer"
+  // },
+  // { 
+  //   icon: Linkedin, 
+  //   label: "LinkedIn", 
+  //   href: "https://linkedin.com/company/qoreforma",
+  //   rel: "noopener noreferrer"
+  // },
+  // { 
+  //   icon: Twitter, 
+  //   label: "Twitter", 
+  //   href: "https://twitter.com/qoreforma",
+  //   rel: "noopener noreferrer"
+  // },
 ]
 
 export default function Footer() {
@@ -43,7 +73,27 @@ export default function Footer() {
               Engineered for Tomorrow. Technology-driven solutions for organizations
               that build forward.
             </p>
-            {/* Social media icons placeholder — to be added */}
+            
+            {/* Social media links */}
+            {SOCIAL_LINKS.length > 0 && (
+              <div className="mt-5 flex gap-3">
+                {SOCIAL_LINKS.map((link) => {
+                  const Icon = link.icon
+                  return (
+                    <a
+                      key={link.label}
+                      href={link.href}
+                      rel={link.rel}
+                      aria-label={link.label}
+                      className="flex h-9 w-9 items-center justify-center rounded-btn border border-line bg-bg-secondary/60 text-muted transition-colors hover:text-accent hover:border-accent"
+                      title={link.label}
+                    >
+                      <Icon className="h-4 w-4" />
+                    </a>
+                  )
+                })}
+              </div>
+            )}
           </div>
 
           {/* Link columns */}

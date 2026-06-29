@@ -182,6 +182,12 @@ function Services() {
           >
             Built for the Problems That Matter
           </h2>
+          <p className="mt-3 text-sm text-muted">
+            From automation systems to cloud platforms, learn how Qoreforma transforms organizations.{" "}
+            <a href="/contact" className="text-accent hover:text-accent/80 transition font-medium">
+              Discuss your needs with our team.
+            </a>
+          </p>
         </Reveal>
 
         <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
