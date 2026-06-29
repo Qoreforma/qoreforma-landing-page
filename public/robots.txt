@@ -1,6 +1,16 @@
+# Qoreforma Solution Limited - robots.txt
+# Allow all crawlers to index the site
+
 User-agent: *
 Allow: /
-Disallow: /privacy
-Disallow: /terms
 
+# Disallow admin and private paths
+Disallow: /admin/
+Disallow: /private/
+Disallow: /*.json$
+
+# Sitemap
 Sitemap: https://qoreforma.com/sitemap.xml
+
+# Crawl delay (respectful crawling)
+Crawl-delay: 1
