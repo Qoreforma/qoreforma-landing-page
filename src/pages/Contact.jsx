@@ -15,7 +15,7 @@ const inputCls =
 const CONTACT_JSONLD = {
   "@context": "https://schema.org",
   "@type": "ContactPoint",
-  telephone: "+234-800-000-0000",
+  telephone: "+234-706-776-4892",
   contactType: "Customer Service",
   areaServed: "NG",
   availableLanguage: ["en"],
@@ -155,7 +155,7 @@ export default function Contact() {
                   </span>
                   <div>
                     <p className="text-sm font-medium text-content">Email</p>
-                    <p className="text-sm text-muted">hello@qoreforma.com</p>
+                    <p className="text-sm text-muted">qoreformasolutionlimited@gmail.com</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-4">
@@ -164,7 +164,7 @@ export default function Contact() {
                   </span>
                   <div>
                     <p className="text-sm font-medium text-content">Phone</p>
-                    <p className="text-sm text-muted">+234 (0) 800 000 0000</p>
+                    <p className="text-sm text-muted">+234 (0) 706 776 4892</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-4">

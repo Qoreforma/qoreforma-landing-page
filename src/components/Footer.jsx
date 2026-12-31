@@ -121,7 +121,7 @@ export default function Footer() {
         <div className="mt-12 border-t border-line pt-6">
           <p className="text-center text-xs text-muted sm:text-left">
             {"\u00A9"} 2025 Qoreforma Solution Limited. All rights reserved. | RC:
-            [Registration Number]
+            9642571
           </p>
         </div>
       </div>
